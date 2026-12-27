@@ -21,6 +21,16 @@
 
 > ChatGemini is an unofficial compatibility layer for Gemini's web service, not an official Google API. Upstream behavior, account access, and rate limits remain controlled by Google.
 
+
+## First-use checklist
+
+1. This is the chat-only edition: choose it for ordinary text conversations; it deliberately does not offer the coding-agent/tool interface described in other gateways.
+2. Use the documented Docker/Python local setup with an instance and account you are authorized to operate. Start with the loopback endpoint and your own configuration; never paste account/session credentials into a client prompt or issue report.
+3. Send the ordinary non-streaming chat example below using an available model. A valid chat response establishes that one text request worked. Then confirm streaming independently, and only then connect NewAPI/OpenWebUI.
+4. If a client expects function calls, switch off tool/function calling for this chat-only channel. Do not attempt to circumvent upstream account restrictions or substitute another user's credentials.
+
+A reachable server alone is not evidence of upstream model availability. If the first request fails, check local authentication, account access and client base path separately.
+
 ## Read this first
 
 - **New users:** [Quick start](#quick-start), then [First chat request](#first-chat-request).
@@ -91,7 +101,7 @@ docker build -t chatgemini .
 docker run -d \
   --name chatgemini \
   --restart unless-stopped \
-  -p 8081:8081 \
+  -p 127.0.0.1:8081:8081 \
   -v "$PWD/config.json:/app/config.json:ro" \
   -v chatgemini-data:/app/data \
   chatgemini
@@ -253,7 +263,7 @@ Mount the cookie read-only:
 docker run -d \
   --name chatgemini \
   --restart unless-stopped \
-  -p 8081:8081 \
+  -p 127.0.0.1:8081:8081 \
   -v "$PWD/config.json:/app/config.json:ro" \
   -v "$PWD/cookie.json:/app/cookie.json:ro" \
   -v chatgemini-data:/app/data \

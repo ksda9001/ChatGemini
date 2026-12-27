@@ -21,6 +21,16 @@
 
 > ChatGemini 是 Gemini 网页服务的非官方兼容层，不是 Google 官方 API。上游行为、账号权限和频率限制仍由 Google 决定。
 
+
+## 首次使用核对清单
+
+1. 这是纯聊天版本，适合普通文本交流；并不提供其他网关的编程 Agent/工具调用接口。
+2. 使用下文 Docker 或 Python 的本地部署方式，限自己的授权实例和账号。从回环地址和本人配置开始，不要将账号会话材料或凭据粘贴到提示词、日志或 Issue。
+3. 先使用下文非流式聊天样例与实际可用模型，确认一次普通文本响应正确。再单独验证流式响应，最后接入 NewAPI/OpenWebUI。
+4. 如果客户端期待函数调用，为本纯聊天渠道关闭工具/函数调用。不要绕过上游服务的账号限制或使用其他人的凭据。
+
+服务能访问不表示上游模型可调用。首次请求失败时分别检查本地认证、上游权限以及客户端 Base URL 路径。
+
 ## 阅读导航
 
 - **首次运行：** [快速开始](#快速开始)，再查看示例请求。
@@ -91,7 +101,7 @@ docker build -t chatgemini .
 docker run -d \
   --name chatgemini \
   --restart unless-stopped \
-  -p 8081:8081 \
+  -p 127.0.0.1:8081:8081 \
   -v "$PWD/config.json:/app/config.json:ro" \
   -v chatgemini-data:/app/data \
   chatgemini
@@ -253,7 +263,7 @@ Cookie 是账号凭据。不要提交到 Git，不要发到公开 issue，也不
 docker run -d \
   --name chatgemini \
   --restart unless-stopped \
-  -p 8081:8081 \
+  -p 127.0.0.1:8081:8081 \
   -v "$PWD/config.json:/app/config.json:ro" \
   -v "$PWD/cookie.json:/app/cookie.json:ro" \
   -v chatgemini-data:/app/data \
