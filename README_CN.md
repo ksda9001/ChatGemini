@@ -21,6 +21,14 @@
 
 > ChatGemini 是 Gemini 网页服务的非官方兼容层，不是 Google 官方 API。上游行为、账号权限和频率限制仍由 Google 决定。
 
+## 阅读导航
+
+- **首次运行：** [快速开始](#快速开始)，再查看示例请求。
+- **客户端集成：** [API 接口](#api-接口)，以及 NewAPI / OpenWebUI 接入说明。
+- **维护与排查：** 先查看配置说明、常见故障及安全限制，再运行开发测试。
+
+主要 Python 源码位于 `chatgemini/`，`compose.yml`、`Dockerfile` 与 `config.example.json` 提供部署示例。只使用自己有权访问的账号与会话，勿共享会话凭据或私有配置，遵守上游服务条款与用量限制。需要受支持的商用集成时，优先使用官方 API。
+
 ## 为什么做 ChatGemini
 
 ChatGemini 只做一件事：提供尽可能稳定的 Gemini 网页聊天。主接口是 OpenAI Chat Completions，同时为 Gemini 渠道提供一个精简的 Gemini 原生文本适配层。

@@ -21,6 +21,14 @@
 
 > ChatGemini is an unofficial compatibility layer for Gemini's web service, not an official Google API. Upstream behavior, account access, and rate limits remain controlled by Google.
 
+## Read this first
+
+- **New users:** [Quick start](#quick-start), then [First chat request](#first-chat-request).
+- **Client integration:** [API surface](#api-surface), [NewAPI](#connect-newapi), or [OpenWebUI](#connect-openwebui).
+- **Maintenance:** [Troubleshooting](#troubleshooting), [Security and limitations](#security-and-limitations), and [Development](#development).
+
+The Python package lives in `chatgemini/`; `compose.yml`, `Dockerfile`, and `config.example.json` provide deployment examples. Use only accounts and sessions you are authorized to use, keep session credentials and configuration private, and follow the upstream service's terms and limits. For a supported commercial integration, prefer the official API.
+
 ## Why ChatGemini?
 
 ChatGemini deliberately does one job: **reliable chatbot responses**. Its primary interface is OpenAI Chat Completions, with a small Gemini-native text adapter for Gemini channels.
